@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="AdminDashboard.css" />
+  <script defer src="AdminDashboard.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+
+      <div class="admin-profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Admin" />
+        <p>Admin</p>
+      </div>
+      <ul class="nav">
+        <li onclick="showSection('dashboardView')"><i class="fas fa-chalkboard"></i> Dashboard</li>
+        <li onclick="showSection('classView')"><i class="fas fa-user-graduate"></i> Class</li>
+
+        <li onclick="showSection('studentSection')"><i class="fas fa-user"></i> Student</li>
+        <li onclick="showSection('teacherSection')"><i class="fas fa-chalkboard-teacher"></i> Teacher</li>
+        <li><i class="fas fa-award"></i> Achievement</li>
+      </ul>
+
+    </aside>
+
+    <main class="content">
+      <div class="top-bar">
+        <h1>Welcome to the Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+      </div>
+
+      <!-- ✅ Student Section -->
+      <section id="studentSection" class="content-section" style="display: none;">
+        <h2>Student</h2>
+        <div class="cards" id="studentCards">
+          <div class="card pink" onclick="showStudentSub('view')">👁 View Students</div>
+          <br>
+          <br>
+         
+          <br>
+          <br>
+          <div class="card orange" onclick="showStudentSub('add')" >➕ Add Student</div>
+        </div> <!-- Student Table -->
+        <div id="studentView" class="sub-content" style="display: none;">
+          <h3>Student Records</h3>
+          <table>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+            </tr>
+            <tr>
+              <td>John Doe</td>
+              <td>john@example.com</td>
+            </tr>
+          </table>
+        </div> <!-- Student Form -->
+        <div id="studentAdd" class="sub-content" style="display: none;">
+          <h3>Add Student</h3>
+          <form id="studentForm">
+            <div class="form-group"> <label for="sname">Full Name:</label> <input type="text" id="sname"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="semail">Email:</label> <input type="email" id="semail"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="sphone">Phone:</label> <input type="text" id="sphone"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="spassword">Password:</label> <input type="password" id="spassword"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="syear">Year:</label> <input type="text" id="syear" class="form-control"
+                required /> </div> <button type="submit" class="btn-primary">Register Student</button>
+            <p id="studentMsg"></p>
+          </form>
+        </div>
+      </section>
+       
+
+      <!-- ✅ Teacher Section -->
+      <section id="teacherSection" class="content-section" style="display: none;">
+        <h2>Staff</h2>
+        <div class="cards" id="teacherCards">
+          <div class="card cyan" onclick="showTeacherSub('view')">👁 View Teachers</div>
+            <br>
+          <br>
+         
+          <br>
+          <br>
+          <div class="card green" onclick="showTeacherSub('add')">➕ Add Teacher</div>
+        </div> <!-- Teacher Table -->
+        <div id="teacherView" class="sub-content" style="display: none;">
+          <h3>Teacher Records</h3>
+          <table>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+            </tr>
+            <tr>
+              <td>Ms. Singh</td>
+              <td>singh@example.com</td>
+            </tr>
+          </table>
+        </div> <!-- Teacher Form -->
+        <div id="teacherAdd" class="sub-content" style="display: none;">
+          <h3>Add Faculty</h3>
+          <form id="facultyForm">
+            <div class="form-group"> <label for="fname">Full Name:</label> <input type="text" id="fname"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="femail">Email:</label> <input type="email" id="femail"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="fphone">Phone:</label> <input type="text" id="fphone"
+                class="form-control" required /> </div>
+            <div class="form-group"> <label for="fpassword">Password:</label> <input type="password" id="fpassword"
+                class="form-control" required /> </div> <button type="submit" class="btn-primary">Register
+              Faculty</button>
+            <p id="facultyMsg"></p>
+          </form>
+        </div>
+      </section>
+      <!-- Dashboard View -->
+      <div id="" class="content-section">
+        <div class="cards">
+          <div class="card blue">👨‍🎓 Total Students: <span id="studentCount">0</span></div>
+          <div class="card cyan">👩‍🏫 Total Teachers: <span id="teacherCount">0</span></div>
+        </div>
+
+        <div class="announcement">
+          <strong>📢 New Announcement:</strong> New achievements can be viewed here.
+        </div>
+      </div>
+
+      <!-- Class View -->
+      <div id="classView" class="content-section" style="display: none;">
+        <h2>Class</h2>
+        <div class="year-cards">
+          <div class="class-card orange">1st Year<br><span id="year1">0</span> Students</div>
+          <div class="class-card purple">2nd Year<br><span id="year2">0</span> Students</div>
+          <div class="class-card blue">3rd Year<br><span id="year3">0</span> Students</div>
+          <div class="class-card green">4th Year<br><span id="year4">0</span> Students</div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+  <script src="AdminDashboard.js"></script>
+</body>
+
+</html>

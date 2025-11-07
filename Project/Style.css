@@ -1,0 +1,241 @@
+/* Resets and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body, html {
+    height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+/* Style the video to cover the entire page */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left:0;
+  right:10%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.9; /* Adjust to make content more readable */
+}
+
+/* Content should appear above the video */
+#dynamicContent {
+  position: relative;
+  z-index: 1;
+  color: rgb(224, 207, 207);/* Ensures text is visible on video */
+  text-align: center;  /* Center-align content */
+  padding: 100px 20px; /* Add spacing from top */
+}
+/* Header */
+.header {
+    background-color: #000000;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+.college-name {
+    color: white;
+    font-size: 20px;
+    line-height: 1.4;    
+}
+
+/* Layout */
+.container {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #000000;
+    color: #fff;
+    padding: 20px;
+}
+
+.sidebar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #34495e;
+}
+
+.dropdown-container {
+    display: none;
+    flex-direction: column;
+    padding-left: 15px;
+    margin-top: 5px;
+}
+
+.dropdown-container a {
+    color: #ddd;
+    font-size: 15px;
+    padding: 8px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-container a:hover {
+    background-color: #4a5d72;
+    color: #fff;
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 30px;
+    background-color: #fff;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+}
+
+/* Form Container */
+.form-container {
+    background: rgb(255, 255, 255);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width:130%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    margin-left: 80%;
+    margin-left: 80%;
+}
+
+.form-container h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;   
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #2c3e50;
+    
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    
+
+}
+
+.btn-primary {
+    background-color: #c5d4e3;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        margin: 5px;
+    }
+
+    .dropdown-container {
+        padding-left: 0;
+        justify-content: center;
+    }
+
+    .dropdown-container a {
+        display: inline-block;
+        margin: 3px;
+    }
+}
+@media (min-width: 768px) {
+  #dynamicContent {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    /*margin-top: 0%;*/
+    margin-left: 10%;
+  }
+}
+
+.sidebar {
+    position: fixed;
+    top: 100px; /* below header */
+    left: 0;
+    height: calc(100vh - 100px); /* full height minus header */
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* FIXED HEADER */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1100;
+}
+
+/* Make content shift to the right of sidebar */
+.col-md-9 {
+    margin-left: 250px; /* width of sidebar */
+    margin-top: 100px;  /* height of header */
+    padding-bottom: 50px;
+}

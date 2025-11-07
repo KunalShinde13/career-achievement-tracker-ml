@@ -1,0 +1,71 @@
+/* Sidebar Styling */
+#sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #000000; /* Dark sidebar */
+    padding-top: 20px;
+}
+
+#sidebar h4 {
+    color: white;
+}
+
+#sidebar .nav-link {
+    color: white;
+    padding: 10px;
+    display: block;
+}
+
+#sidebar .nav-link:hover {
+    background-color: #333540;
+}
+
+/* Navbar Styling */
+.navbar {
+    height: 70px;
+    background-color: rgb(196, 30, 30);
+    
+}
+
+/* Main Content Styling */
+.content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+#uploadSection, #viewSection, #studentSection {
+    margin-top: 20px;
+    
+}
+
+
+
+
+
+#bg-video {
+  position: fixed;
+  top: 0;
+  left:0;
+  right:10%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.9; /* Adjust to make content more readable */
+}
+
+/* Content should appear above the video */
+#dynamicContent {
+  position: relative;
+  z-index: 1;
+  color: rgb(224, 207, 207);/* Ensures text is visible on video */
+  text-align: center;  /* Center-align content */
+  padding: 100px 20px; /* Add spacing from top */
+}
+
+.navbar_faculty{
+    background-color: black;
+    height: 70px;
+    color: white;
+
+}

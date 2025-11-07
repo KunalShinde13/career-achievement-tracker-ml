@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="Studentprofile.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="video\mixkit-close-up-of-electronic-circuit-board-47048-hd-ready.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Navbar -->
+  <nav class="container_nav">
+    <div class="container-fluid">
+      <h1 class="mx-auto" style="font-size: small;" >Welcome <span id="studentName"></span></h1>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <div id="sidebar" class="bg-dark text-white p-3">
+      <h4 class="text-center">Menu</h4>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showUploadSection()">Upload Achievement</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showViewSection()">View Achievements</a></li>
+        <li class="nav-item"><a href="Carrierpath/Index.html" class="nav-link text-white">View Career Path</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="p-4 w-100">
+      <!-- <h2 style="color: aliceblue;">Student Dashboard</h2> -->
+
+      <!-- ✅ ANALYTICS SECTION -->
+      <div id="analyticsSection" class="card p-4 shadow-sm mb-4" style="background-color: #ffffffcc;">
+        <h3 class="mb-3" style="padding-left: 35%;">Achievements Analytics</h3>
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <canvas id="categoryPieChart" width="400" height="400"></canvas>
+          </div>
+          <div class="col-md-6 mb-4">
+            <canvas id="monthlyColumnChart" width="400" height="400"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Section -->
+      <div id="uploadSection" class="card p-4 shadow-sm d-none">
+        <h3>Upload Achievement</h3>
+        <input type="hidden" id="studentId" />
+        <div class="mb-3">
+          <label class="form-label">Select Achievement Type:</label>
+          <select id="category" class="form-control">
+            <option value="">-- Select Type --</option>
+            <option value="sports">Sports</option>
+            <option value="internship">Internship</option>
+            <option value="extracurricular">Extracurricular</option>
+            <option value="competition">Competition</option>
+            <option value="publication">Publication</option>
+          </select>
+        </div>
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">Start Date:</label>
+            <input type="date" id="startDate" class="form-control" />
+          </div>
+          <div class="col">
+            <label class="form-label">End Date:</label>
+            <input type="date" id="endDate" class="form-control" />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Upload Achievement:</label>
+          <input type="file" id="achievementFile" class="form-control" />
+        </div>
+        <button class="btn btn-primary" onclick="uploadAchievement()">Save Achievement</button>
+        <div id="loadingSpinner" class="text-center mt-3 d-none">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Uploading...</span>
+          </div>
+          <p>Uploading... Please wait</p>
+        </div>
+      </div>
+
+      <!-- View Achievements Section -->
+      <div id="viewSection" class="card p-4 shadow-sm d-none">
+        <h3>Your Achievements</h3>
+        <ul id="achievementList" class="list-group"></ul>
+        <button class="btn btn-info mt-3" onclick="downloadAllAchievements()">📥 Download All as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="Studentprofile.js"></script>
+  
+</body>
+</html>

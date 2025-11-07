@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="FaultyLoginPage.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body> <!-- Background Video --> <video autoplay muted loop id="bg-video">
+        <source src="video/mixkit-close-up-of-electronic-circuit-board-47048-hd-ready.mp4" type="video/mp4"> Your
+        browser does not support the video tag.
+    </video>
+    <!-- Sidebar -->
+    <div id="sidebar" class="bg-dark text-white p-3"
+        style="width: 250px; height: 100vh; position: fixed; top: 70px; bottom: 0; left: 0; z-index: 1000; overflow-y: auto; color: black;">
+        <h4 class="text-center">Menu</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showUploadSection()">Upload
+                    Achievement</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showViewSection()">View My
+                    Achievements</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showStudentSearch()">View Student
+                    Achievements</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="logout()">Logout</a></li>
+        </ul>
+    </div> <!-- Main Content -->
+    <div style="margin-left: 250px;">
+        <!-- Top Navbar -->
+        <nav class="navbar_faculty"
+            style="position: fixed; top: 0; left: 0px; right: 0; z-index: 999;background-color: black; ">
+            <div class="container-fluid">
+                <h1 class="mx-auto" style="font-size:large; padding-top: 20px; padding-left: 20px;">Welcome, <span id="facultyName"></span></h1>
+            </div>
+        </nav>
+        <!-- Scrollable Main Content -->
+        <div class="p-4" style="margin-top: 70px; margin-left: 0px; height: calc(100vh - 70px); overflow-y: auto;">
+            <h2 class="mb-4" style="color: aliceblue; "></h2>
+            <!-- Dashboard Summary & Chart -->
+<div id="dashboardSection" class="card p-4 shadow-sm" style="background-color:transparent; border: none;">
+    <h3 class="mb-4" style="color: aliceblue;">Student Overview</h3>
+    <div class="row text-white text-center">
+        <div class="col-md-3">
+            <div class="bg-primary rounded p-3 mb-3">
+                <h4>Total Students</h4>
+                <p id="totalStudents">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-success rounded p-3 mb-3">
+                <h4>1st Year</h4>
+                <p id="year1">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-warning rounded p-3 mb-3">
+                <h4>2nd Year</h4>
+                <p id="year2">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-info rounded p-3 mb-3">
+                <h4>3rd Year</h4>
+                <p id="year3">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+    <div class="bg-danger rounded p-3 mb-3">
+        <h5>4th Year</h5>
+        <p id="year4">0</p>
+    </div>
+</div>
+
+    </div>
+    <br>
+    <br>
+    <br>
+     <br>
+    <br>
+
+</div>
+
+
+            <!-- Upload Faculty Achievement Section -->
+            <div id="uploadSection" class="card p-4 shadow-sm d-none">
+                <h3 class="mb-3">Upload Your Achievement</h3>
+                <input type="hidden" id="facultyId" />
+                <div class="mb-3">
+                    <label for="category" class="form-label">Select Achievement Type:</label>
+                    <select id="category" class="form-control">
+                        <option value="">Select the Achievement</option>
+                        <option value="research">📁 Research</option>
+                        <option value="conference">🎤 Conference</option>
+                        <option value="publication">🗜️ Publication</option>
+                        <option value="workshop">🛠️ Workshop</option>
+                        <option value="award">🏆 Awards</option>
+                    </select>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="startDate" class="form-label">Start Date:</label>
+                        <input type="date" id="startDate" class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="endDate" class="form-label">End Date:</label>
+                        <input type="date" id="endDate" class="form-control">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="achievementFile" class="form-label">Upload File:</label>
+                    <input type="file" id="achievementFile" class="form-control">
+                </div>
+                <button class="btn btn-primary" onclick="uploadAchievement()">Save Achievement</button>
+                <!-- Spinner shown during upload -->
+                <div id="loadingSpinner" class="text-center mt-3 d-none">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Uploading...</span>
+                    </div>
+                    <p>Uploading... Please wait</p>
+                </div>
+            </div>
+
+            <!-- View Faculty Achievements Section -->
+            <div id="viewSection" class="card p-4 shadow-sm d-none">
+                <h3 class="mb-3">Your Achievements</h3>
+                <ul id="achievementList" class="list-group"></ul>
+                <button class="btn btn-success mt-3" onclick="downloadMyAchievements()">⬇ Download All as PDF</button>
+            </div>
+
+            <!-- View Student Achievements Section -->
+            <div id="studentSection" class="card p-4 shadow-sm d-none">
+                <h3 class="mb-3">Search Student Achievements</h3>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <input type="text" id="studentSearch" class="form-control" placeholder="Enter Student Name">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="studentYear" class="form-select">
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="startFilterYear" class="form-select">
+                            <option value="">From Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="endFilterYear" class="form-select">
+                            <option value="">To Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <button class="btn btn-primary w-100" onclick="fetchStudentAchievements()">🔍</button>
+                    </div>
+                </div>
+                <ul id="studentAchievementList" class="list-group"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="FacultyLoginPage.js"></script>
+</body>
+
+</html>
