@@ -77,3 +77,13 @@ OCR + NLP extract details automatically.
 ML model predicts suitable career paths (e.g., Data Scientist, Software Engineer).
 Faculty can view student’s achievements and reports.
 Admin monitors user activity and system performance.
+
+
+🔮 Future Enhancements
+
+• Integration with LinkedIn and GitHub for real-time profile analysis  
+• Use of Resume Parsing and Skill Gap Analysis  
+• Deployment using cloud platforms (AWS / Azure)  
+• Mobile application version  
+• Use of LLMs for intelligent career counseling chatbot
+
